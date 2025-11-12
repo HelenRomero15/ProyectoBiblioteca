@@ -1,0 +1,29 @@
+<!-- Bootstrap HEAD -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="container mt-5">
+    <h1 class="mb-4 text-danger">Eliminar Estudiante</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} mt-3">
+        {{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div class="alert alert-warning mt-4">
+        <p>¿Estás seguro de que deseas eliminar al estudiante
+            <strong>"{{ est.nombre }}"</strong>?
+        </p>
+    </div>
+
+    <!-- Formulario de eliminación -->
+    <form action="{{ url_for('eliminar', id=est.id) }}" method="post">
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a href="{{ url_for('home') }}" class="btn btn-secondary">Volver al inicio</a> <!-- 👈 botón agregado -->
+    </form>
+</div>
